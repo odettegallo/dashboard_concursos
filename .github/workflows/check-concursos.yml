@@ -1,0 +1,28 @@
+name: Verificar Concursos Públicos
+
+on:
+  schedule:
+    # Se ejecuta todos los días a las 09:00 y 15:00 hora de Chile aprox (UTC 12:00 y 18:00)
+    - cron: '0 12,18 * * *'
+  workflow_dispatch: # Te permite ejecutarlo manualmente con un botón en GitHub
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar verificador de concursos
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/check_concursos.js
