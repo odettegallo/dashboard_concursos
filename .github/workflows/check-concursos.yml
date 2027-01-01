@@ -25,4 +25,4 @@ jobs:
       - name: Ejecutar verificador de concursos
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: node scripts/check_concursos.js
+        run: node scripts/check-concursos.js
