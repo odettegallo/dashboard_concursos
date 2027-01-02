@@ -4,6 +4,8 @@ import { useRouter } from 'vue-router'
 import { signOut } from 'firebase/auth'
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore'
 import { auth, db } from '../firebase/config'
+import AppNavbar from '../components/AppNavbar.vue'
+
 
 const router = useRouter()
 const sitiosRef = collection(db, 'concursos_sitios')
@@ -118,57 +120,15 @@ const cerrarSesion = async () => {
 <template>
   <div class="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans">
     <!-- NAVBAR -->
-    <header class="h-16 bg-white/95 backdrop-blur border-b border-slate-200 px-4 flex items-center justify-between sticky top-0 z-20 shadow-xs">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect width="7" height="7" x="3" y="3" rx="1" />
-            <rect width="7" height="7" x="14" y="3" rx="1" />
-            <rect width="7" height="7" x="14" y="14" rx="1" />
-            <rect width="7" height="7" x="3" y="14" rx="1" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="font-bold text-base md:text-lg leading-tight text-slate-900">
-            Monitor de Concursos
-          </h1>
-          <p class="text-[11px] text-slate-500">Vista de lector · {{ usuarioActual }}</p>
-        </div>
-      </div>
+    <AppNavbar
+  variant="reader"
+  :user-email="usuarioActual"
+  v-model:grid-cols="gridCols"
+  @refresh="refrescarTodos"
+  @logout="cerrarSesion"
+/>
 
-      <div class="flex items-center gap-2 md:gap-3">
-        <!-- Selector 1x1 / 2x2 / 3x3 -->
-        <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
-          <button
-            v-for="n in [1, 2, 3]"
-            :key="n"
-            @click="gridCols = n"
-            :class="[
-              'px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer',
-              gridCols === n
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-slate-600 hover:bg-slate-200'
-            ]"
-          >
-            {{ n }}x{{ n }}
-          </button>
-        </div>
 
-        <button
-          @click="refrescarTodos"
-          class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-medium cursor-pointer transition-colors"
-        >
-          ↻ <span class="hidden sm:inline ml-1">Refrescar</span>
-        </button>
-
-        <button
-          @click="cerrarSesion"
-          class="px-3 py-2 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 rounded-xl text-xs font-semibold cursor-pointer transition-colors"
-        >
-          Salir
-        </button>
-      </div>
-    </header>
 
     <!-- CONTENIDO -->
     <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto">
